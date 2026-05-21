@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="id" class="h-full w-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Challenge &amp; Game - APPAKABAJI</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #052e2b;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      position: relative;
+      color: #f8fff8;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.26), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.26), transparent 28%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.28), transparent 34%),
+        linear-gradient(135deg, #042f2e 0%, #064e3b 40%, #061a2f 100%);
+    }
+
+    .islamic-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(30deg, rgba(212, 175, 55, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.18) 87.5%, rgba(212, 175, 55, 0.18)),
+        linear-gradient(150deg, rgba(212, 175, 55, 0.18) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.18) 87.5%, rgba(212, 175, 55, 0.18)),
+        linear-gradient(30deg, rgba(0, 245, 212, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(0, 245, 212, 0.12) 87.5%, rgba(0, 245, 212, 0.12)),
+        linear-gradient(150deg, rgba(0, 245, 212, 0.12) 12%, transparent 12.5%, transparent 87%, rgba(0, 245, 212, 0.12) 87.5%, rgba(0, 245, 212, 0.12));
+      background-size: 72px 126px;
+      z-index: 0;
+    }
+
+    .particle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #d4af37;
+      box-shadow: 0 0 18px #d4af37, 0 0 38px rgba(0,245,212,.8);
+      animation: floatParticle 9s ease-in-out infinite;
+      opacity: .75;
+      z-index: 1;
+    }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: .35; }
+      50% { transform: translate(24px, -42px) scale(1.45); opacity: .95; }
+    }
+
+    .glass {
+      background: linear-gradient(135deg, rgba(255,255,255,.15), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.22);
+      box-shadow: 0 24px 80px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.26);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .gold-glow {
+      text-shadow: 0 0 12px rgba(212,175,55,.75), 0 0 32px rgba(212,175,55,.35);
+    }
+
+    .neon-glow {
+      box-shadow: 0 0 18px rgba(0,245,212,.38), 0 0 44px rgba(16,185,129,.22);
+    }
+
+    .holo-border {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .holo-border::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(120deg, transparent, rgba(0,245,212,.55), rgba(212,175,55,.55), transparent);
+      transform: translateX(-100%);
+      animation: scan 5s linear infinite;
+      pointer-events: none;
+    }
+
+    .holo-border > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes scan {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(100%); }
+    }
+
+    .premium-button {
+      border: 1px solid rgba(212,175,55,.6);
+      background: linear-gradient(135deg, #d4af37, #10b981 52%, #00f5d4);
+      color: #031b1a;
+      font-weight: 900;
+      letter-spacing: .02em;
+      transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+      box-shadow: 0 14px 34px rgba(0,245,212,.22), 0 0 18px rgba(212,175,55,.4);
+    }
+
+    .premium-button:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: saturate(1.15);
+      box-shadow: 0 18px 48px rgba(0,245,212,.36), 0 0 30px rgba(212,175,55,.64);
+    }
+
+    .ghost-button {
+      border: 1px solid rgba(0,245,212,.38);
+      color: #eafff8;
+      background: rgba(255,255,255,.08);
+      transition: .25s ease;
+    }
+
+    .ghost-button:hover {
+      transform: translateY(-3px);
+      background: rgba(0,245,212,.14);
+      box-shadow: 0 0 26px rgba(0,245,212,.24);
+    }
+
+    .timeline-node {
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .timeline-node:hover,
+    .timeline-node.active {
+      transform: translateY(-6px);
+      box-shadow: 0 0 28px rgba(212,175,55,.45);
+      border-color: rgba(212,175,55,.9);
+    }
+
+    .game-card {
+      transition: transform .28s ease, border-color .28s ease, box-shadow .28s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,245,212,.72);
+      box-shadow: 0 28px 80px rgba(0,0,0,.34), 0 0 38px rgba(0,245,212,.18);
+    }
+
+    .arabic {
+      font-family: 'Aref Ruqaa', serif;
+      direction: rtl;
+      line-height: 2.2;
+    }
+
+    .answer-btn.correct {
+      background: rgba(16,185,129,.26);
+      border-color: rgba(16,185,129,.9);
+      box-shadow: 0 0 18px rgba(16,185,129,.34);
+    }
+
+    .answer-btn.wrong {
+      background: rgba(239,68,68,.22);
+      border-color: rgba(239,68,68,.82);
+      box-shadow: 0 0 18px rgba(239,68,68,.28);
+    }
+
+    .draggable {
+      cursor: grab;
+      user-select: none;
+    }
+
+    .draggable:active {
+      cursor: grabbing;
+    }
+
+    .dropzone.ready {
+      border-color: rgba(212,175,55,.95);
+      background: rgba(212,175,55,.12);
+    }
+
+    .badge {
+      transition: .25s ease;
+    }
+
+    .badge.unlocked {
+      background: linear-gradient(135deg, rgba(212,175,55,.3), rgba(0,245,212,.18));
+      border-color: rgba(212,175,55,.7);
+      box-shadow: 0 0 26px rgba(212,175,55,.28);
+    }
+
+    .soundwave span {
+      display: inline-block;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(#00f5d4, #d4af37);
+      animation: wave 1s ease-in-out infinite;
+      margin: 0 2px;
+    }
+
+    .soundwave span:nth-child(1) { height: 16px; animation-delay: .1s; }
+    .soundwave span:nth-child(2) { height: 30px; animation-delay: .2s; }
+    .soundwave span:nth-child(3) { height: 22px; animation-delay: .3s; }
+    .soundwave span:nth-child(4) { height: 38px; animation-delay: .4s; }
+    .soundwave span:nth-child(5) { height: 18px; animation-delay: .5s; }
+
+    @keyframes wave {
+      0%, 100% { transform: scaleY(.55); opacity: .6; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+
+    .trophy-pop {
+      animation: trophyPop .8s ease both;
+    }
+
+    @keyframes trophyPop {
+      0% { transform: scale(.7) rotate(-12deg); opacity: .3; }
+      55% { transform: scale(1.18) rotate(8deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .avatar-orbit {
+      animation: softOrbit 6s ease-in-out infinite;
+    }
+
+    @keyframes softOrbit {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(0,245,212,.2), 0 0 28px rgba(0,245,212,.28);
+      border-color: rgba(0,245,212,.72);
+    }
+
+    .line-connection {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #00f5d4, #d4af37, transparent);
+      box-shadow: 0 0 18px rgba(0,245,212,.8);
+      animation: pulseLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { opacity: .45; transform: scaleX(.9); }
+      50% { opacity: 1; transform: scaleX(1); }
+    }
+
+    @media (max-width: 768px) {
+      .arabic {
+        line-height: 2;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full">
+  <div class="app-shell" id="appShell">
+   <div class="islamic-pattern"></div><span class="particle" style="left:8%; top:18%; animation-delay:.2s;"></span> <span class="particle" style="left:18%; top:72%; animation-delay:1.4s;"></span> <span class="particle" style="left:42%; top:16%; animation-delay:2.1s;"></span> <span class="particle" style="left:76%; top:24%; animation-delay:.8s;"></span> <span class="particle" style="left:88%; top:70%; animation-delay:2.8s;"></span>
+   <header class="relative z-10 px-5 md:px-10 pt-6">
+    <nav class="glass rounded-3xl px-5 py-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+     <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-400/20 border border-cyan-200/30 flex items-center justify-center neon-glow"><i data-lucide="sparkles" class="w-6 h-6 text-cyan-200"></i>
+      </div>
+      <div>
+       <p class="text-sm text-cyan-100/80 font-semibold">APPAKABAJI Learning App</p>
+       <h2 class="text-xl md:text-2xl font-black tracking-tight">Qur’an Hadis 21CLD Arena</h2>
+      </div>
+     </div>
+     <div class="flex flex-wrap items-center gap-3 text-sm"><span class="px-4 py-2 rounded-full bg-white/10 border border-white/15">XP: <b id="xpText">120</b></span> <span class="px-4 py-2 rounded-full bg-white/10 border border-white/15">Level: <b id="levelText">Critical Thinker</b></span> <button id="rankTopBtn" class="ghost-button rounded-full px-4 py-2 font-bold">Lihat Ranking</button>
+     </div>
+    </nav>
+   </header>
+   <main class="relative z-10 px-5 md:px-10 py-8 md:py-10">
+    <section class="grid lg:grid-cols-2 gap-7 items-center">
+     <div class="glass holo-border rounded-[2rem] p-7 md:p-10">
+      <div class="inline-flex items-center gap-2 rounded-full bg-cyan-300/10 border border-cyan-200/30 px-4 py-2 text-cyan-100 font-bold mb-6"><i data-lucide="gamepad-2" class="w-5 h-5"></i> Mode Game Edukatif Islami
+      </div>
+      <h1 id="heroTitle" class="text-5xl md:text-7xl font-black leading-tight gold-glow">🎮 Challenge &amp; Game</h1>
+      <p id="heroSubtitle" class="mt-5 text-lg md:text-2xl text-emerald-50/90 max-w-2xl">Uji Pemahamanmu melalui Tantangan Interaktif Berbasis Al-Qur’an dan Berpikir Kritis.</p>
+      <div class="mt-8 flex flex-wrap gap-3"><button id="startBtn" class="premium-button rounded-2xl px-6 py-4">Mulai Tantangan</button> <button id="levelBtn" class="ghost-button rounded-2xl px-6 py-4 font-bold">Naik Level</button> <button id="quizHeroBtn" class="ghost-button rounded-2xl px-6 py-4 font-bold">Mainkan Quiz</button>
+      </div>
+      <div class="mt-8">
+       <div class="flex justify-between text-sm font-bold text-cyan-100 mb-2"><span>Progress Level</span> <span id="progressText">34%</span>
+       </div>
+       <div class="w-full h-4 rounded-full bg-black/30 border border-white/10 overflow-hidden">
+        <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-300 to-yellow-300" style="width:34%; box-shadow:0 0 18px rgba(0,245,212,.65);"></div>
+       </div>
+      </div>
+     </div>
+     <div class="glass rounded-[2rem] p-6 md:p-8 relative overflow-hidden">
+      <div class="absolute top-4 right-4 soundwave" aria-label="visual gelombang suara"><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-5 items-center">
+       <div class="avatar-orbit glass rounded-[2rem] p-5 text-center">
+        <div class="mx-auto w-36 h-36 rounded-full bg-gradient-to-br from-emerald-300/30 via-cyan-300/20 to-yellow-300/25 border border-white/25 flex items-center justify-center neon-glow">
+         <svg viewbox="0 0 160 160" class="w-32 h-32" aria-label="Avatar siswa muslim modern"><circle cx="80" cy="80" r="64" fill="rgba(255,255,255,.08)" stroke="rgba(212,175,55,.65)" stroke-width="3" /> <path d="M44 70 Q80 28 116 70 V92 Q80 112 44 92Z" fill="#f8fff8" opacity=".92" /> <circle cx="80" cy="82" r="34" fill="#d9b88f" /> <path d="M56 76 Q80 55 104 76" stroke="#064e3b" stroke-width="5" fill="none" stroke-linecap="round" /> <circle cx="68" cy="86" r="4" fill="#042f2e" /> <circle cx="92" cy="86" r="4" fill="#042f2e" /> <path d="M68 104 Q80 113 94 104" stroke="#042f2e" stroke-width="4" fill="none" stroke-linecap="round" /> <path d="M42 134 Q80 108 118 134" fill="#10b981" /> <circle cx="122" cy="42" r="10" fill="#00f5d4">
+           <animate attributename="opacity" values=".35;1;.35" dur="2s" repeatcount="indefinite" />
+          </circle>
+         </svg>
+        </div>
+        <h3 class="mt-4 font-black text-xl">Avatar Pelajar Qur’ani</h3>
+        <p class="text-sm text-emerald-50/75">Siap berpikir kritis dan membangun pengetahuan.</p>
+       </div>
+       <div class="space-y-4">
+        <div class="glass rounded-3xl p-5">
+         <div class="flex items-center gap-3"><i data-lucide="brain-circuit" class="w-9 h-9 text-cyan-200"></i>
+          <div>
+           <h3 class="font-black text-xl">Otak Digital</h3>
+           <p class="text-sm text-emerald-50/75">Analisis, evaluasi, refleksi.</p>
+          </div>
+         </div>
+        </div>
+        <div class="glass rounded-3xl p-5">
+         <div class="flex items-center gap-3"><i data-lucide="badge-check" class="w-9 h-9 text-yellow-200"></i>
+          <div>
+           <h3 class="font-black text-xl">Badge Pencapaian</h3>
+           <p class="text-sm text-emerald-50/75">Buka lencana dengan XP.</p>
+          </div>
+         </div>
+        </div>
+        <div class="glass rounded-3xl p-5">
+         <div class="flex items-center gap-3"><i data-lucide="scan-line" class="w-9 h-9 text-emerald-200"></i>
+          <div>
+           <h3 class="font-black text-xl">Quiz Hologram</h3>
+           <p class="text-sm text-emerald-50/75">Tantangan HOTS futuristik.</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="mt-8 glass rounded-[2rem] p-6 md:p-8">
+     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div>
+       <h2 class="text-3xl md:text-4xl font-black gold-glow">Timeline Penciptaan Manusia</h2>
+       <p class="text-emerald-50/80 mt-2">Klik tiap tahap untuk membuka makna dan hikmah penciptaan.</p>
+      </div><span id="timelineInfo" class="px-5 py-3 rounded-2xl bg-black/20 border border-cyan-200/25 text-cyan-100 font-bold">Tanah: asal mula jasad manusia.</span>
+     </div>
+     <div class="mt-7 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4"><button class="timeline-node active glass rounded-3xl p-4 border border-white/20 text-left" data-info="Tanah: asal mula jasad manusia."><span class="text-3xl">🌱</span><p class="font-black mt-2">Tanah</p></button> <button class="timeline-node glass rounded-3xl p-4 border border-white/20 text-left" data-info="Nutfah: setetes mani, awal proses biologis manusia."><span class="text-3xl">💧</span><p class="font-black mt-2">Nutfah</p></button> <button class="timeline-node glass rounded-3xl p-4 border border-white/20 text-left" data-info="‘Alaqah: sesuatu yang melekat, tanda keteraturan penciptaan."><span class="text-3xl">🔗</span><p class="font-black mt-2">‘Alaqah</p></button> <button class="timeline-node glass rounded-3xl p-4 border border-white/20 text-left" data-info="Mudhghah: segumpal daging, fase pembentukan awal."><span class="text-3xl">🧩</span><p class="font-black mt-2">Mudhghah</p></button> <button class="timeline-node glass rounded-3xl p-4 border border-white/20 text-left" data-info="Tulang: struktur tubuh dibentuk dengan ketelitian."><span class="text-3xl">🦴</span><p class="font-black mt-2">Tulang</p></button> <button class="timeline-node glass rounded-3xl p-4 border border-white/20 text-left" data-info="Daging: tulang dibungkus, tubuh semakin sempurna."><span class="text-3xl">🧬</span><p class="font-black mt-2">Daging</p></button> <button class="timeline-node glass rounded-3xl p-4 border border-white/20 text-left" data-info="Ruh: manusia menjadi makhluk mulia dengan amanah."><span class="text-3xl">✨</span><p class="font-black mt-2">Ruh</p></button>
+     </div>
+    </section>
+    <section class="mt-8 grid lg:grid-cols-5 gap-7">
+     <article class="lg:col-span-3 glass rounded-[2rem] p-6 md:p-8">
+      <h2 id="quranTitle" class="text-3xl font-black gold-glow">QS Al-Mu’minūn 12–14</h2>
+      <div class="mt-6 rounded-[1.5rem] bg-black/20 border border-yellow-200/25 p-6">
+       <p class="arabic text-3xl md:text-4xl text-yellow-100 gold-glow">وَلَقَدْ خَلَقْنَا الْإِنسَانَ مِن سُلَالَةٍ مِّن طِينٍ ۝ ثُمَّ جَعَلْنَاهُ نُطْفَةً فِي قَرَارٍ مَّكِينٍ ۝ ثُمَّ خَلَقْنَا النُّطْفَةَ عَلَقَةً فَخَلَقْنَا الْعَلَقَةَ مُضْغَةً فَخَلَقْنَا الْمُضْغَةَ عِظَامًا فَكَسَوْنَا الْعِظَامَ لَحْمًا ثُمَّ أَنشَأْنَاهُ خَلْقًا آخَرَ ۚ فَتَبَارَكَ اللَّهُ أَحْسَنُ الْخَالِقِينَ</p>
+      </div>
+      <p id="translationText" class="mt-5 text-lg text-emerald-50/88 leading-relaxed">Sungguh, Kami telah menciptakan manusia dari saripati tanah. Kemudian Kami menjadikannya setetes mani di tempat yang kokoh. Lalu Kami menciptakannya bertahap hingga menjadi makhluk yang sempurna. Mahasuci Allah, Pencipta yang paling baik.</p>
+     </article>
+     <aside class="lg:col-span-2 glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-2xl font-black">Daily Mission</h2>
+      <div class="mt-5 space-y-4">
+       <div class="flex items-center gap-3 rounded-2xl bg-white/8 border border-white/15 p-4"><i data-lucide="target" class="w-6 h-6 text-cyan-200"></i>
+        <p>Jawab 2 pertanyaan HOTS</p>
+       </div>
+       <div class="flex items-center gap-3 rounded-2xl bg-white/8 border border-white/15 p-4"><i data-lucide="shuffle" class="w-6 h-6 text-yellow-200"></i>
+        <p>Susun urutan penciptaan</p>
+       </div>
+       <div class="flex items-center gap-3 rounded-2xl bg-white/8 border border-white/15 p-4"><i data-lucide="pen-line" class="w-6 h-6 text-emerald-200"></i>
+        <p>Tulis refleksi kehidupan</p>
+       </div>
+      </div><button id="badgeBtn" class="premium-button w-full rounded-2xl px-5 py-4 mt-6">Buka Badge</button>
+      <div id="trophy" class="mt-6 text-center text-6xl">
+       🏆
+      </div>
+     </aside>
+    </section>
+    <section class="mt-8 grid xl:grid-cols-2 gap-7">
+     <article class="game-card glass rounded-[2rem] p-6 md:p-8">
+      <div class="flex items-start justify-between gap-4">
+       <div>
+        <h2 class="text-3xl font-black">🧠 Quiz Battle</h2>
+        <p class="text-emerald-50/78 mt-2">Kuis pilihan ganda berbasis HOTS dan analisis kritis.</p>
+       </div>
+       <div class="rounded-2xl bg-black/30 border border-cyan-200/25 px-4 py-3 text-center">
+        <p class="text-xs text-cyan-100">Timer</p>
+        <p id="timerText" class="text-2xl font-black text-yellow-100">30</p>
+       </div>
+      </div>
+      <div class="mt-6 rounded-3xl bg-black/20 border border-white/15 p-5">
+       <p id="quizQuestion" class="font-bold text-lg">Mengapa Allah menjelaskan penciptaan manusia secara bertahap?</p>
+       <div class="mt-4 grid gap-3"><button class="answer-btn text-left rounded-2xl border border-white/15 bg-white/8 px-4 py-3" data-correct="true">Agar manusia menyadari kebesaran Allah dan proses penciptaan yang teratur.</button> <button class="answer-btn text-left rounded-2xl border border-white/15 bg-white/8 px-4 py-3" data-correct="false">Agar manusia merasa paling kuat tanpa tanggung jawab.</button> <button class="answer-btn text-left rounded-2xl border border-white/15 bg-white/8 px-4 py-3" data-correct="false">Agar manusia hanya fokus pada aspek fisik.</button>
+       </div>
+       <p id="quizFeedback" class="mt-4 text-sm font-bold text-cyan-100">Pilih jawaban untuk melihat efek benar atau salah.</p>
+      </div>
+      <div class="mt-5 flex items-center justify-between gap-3">
+       <p class="font-black">Skor: <span id="scoreText">0</span></p><button id="nextQuizBtn" class="premium-button rounded-2xl px-5 py-3">Mainkan Quiz</button>
+      </div>
+     </article>
+     <article class="game-card glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">⚡ Speed Challenge</h2>
+      <p class="text-emerald-50/78 mt-2">Seret urutan proses penciptaan manusia ke arena jawaban.</p>
+      <div class="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3" id="dragItems">
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="Tanah">
+        Tanah
+       </div>
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="Nutfah">
+        Nutfah
+       </div>
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="‘Alaqah">
+        ‘Alaqah
+       </div>
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="Mudhghah">
+        Mudhghah
+       </div>
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="Tulang">
+        Tulang
+       </div>
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="Daging">
+        Daging
+       </div>
+       <div draggable="true" class="draggable glass rounded-2xl p-3 border border-white/15 text-center font-bold" data-value="Ruh">
+        Ruh
+       </div>
+      </div>
+      <div id="dropzone" class="dropzone mt-5 min-h-[110px] rounded-3xl border-2 border-dashed border-cyan-200/35 bg-black/18 p-4 flex flex-wrap gap-3 items-center"><span class="text-emerald-50/70">Letakkan urutan di sini...</span>
+      </div>
+      <div class="mt-5 flex flex-wrap gap-3"><button id="checkOrderBtn" class="premium-button rounded-2xl px-5 py-3">Cek Urutan</button> <button id="resetOrderBtn" class="ghost-button rounded-2xl px-5 py-3 font-bold">Reset</button>
+      </div>
+      <p id="orderFeedback" class="mt-4 text-sm font-bold text-cyan-100">Susun dari Tanah sampai Ruh.</p>
+     </article>
+     <article class="game-card glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">🔍 Tafsir Detective</h2>
+      <p class="text-emerald-50/78 mt-2">Cari hubungan ayat, hikmah spiritual, dan sains modern.</p>
+      <div class="mt-5 grid md:grid-cols-3 gap-4"><button class="clue glass rounded-3xl p-5 text-left border border-white/15" data-text="Clue 1: Tahapan menunjukkan keteraturan penciptaan."> <i data-lucide="search" class="w-7 h-7 text-cyan-200"></i> <p class="font-black mt-3">Clue Ayat</p></button> <button class="clue glass rounded-3xl p-5 text-left border border-white/15" data-text="Clue 2: Embriologi melihat perkembangan bertahap dalam rahim."> <i data-lucide="microscope" class="w-7 h-7 text-yellow-200"></i> <p class="font-black mt-3">Clue Sains</p></button> <button class="clue glass rounded-3xl p-5 text-left border border-white/15" data-text="Clue 3: Manusia memiliki amanah untuk menghargai kehidupan."> <i data-lucide="heart-handshake" class="w-7 h-7 text-emerald-200"></i> <p class="font-black mt-3">Clue Hikmah</p></button>
+      </div>
+      <div id="clueBox" class="mt-5 rounded-3xl bg-black/22 border border-cyan-200/24 p-5 text-cyan-50 font-bold">
+       Mystery challenge: buka clue untuk menyusun kesimpulan.
+      </div>
+     </article>
+     <article class="game-card glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">🧬 Science Match</h2>
+      <p class="text-emerald-50/78 mt-2">Cocokkan istilah Al-Qur’an dengan konsep embriologi modern.</p>
+      <div class="mt-5 space-y-4"><button class="matchBtn w-full rounded-2xl bg-white/8 border border-white/15 p-4 text-left font-bold" data-pair="Nutfah ↔ Fertilization">Nutfah ↔ Fertilization</button>
+       <div class="line-connection rounded-full"></div><button class="matchBtn w-full rounded-2xl bg-white/8 border border-white/15 p-4 text-left font-bold" data-pair="‘Alaqah ↔ Embryo attachment">‘Alaqah ↔ Embryo attachment</button>
+       <div class="line-connection rounded-full"></div><button class="matchBtn w-full rounded-2xl bg-white/8 border border-white/15 p-4 text-left font-bold" data-pair="Mudhghah ↔ Early tissue formation">Mudhghah ↔ Early tissue formation</button>
+      </div>
+      <p id="matchFeedback" class="mt-5 text-sm font-bold text-cyan-100">Klik pasangan untuk mengaktifkan koneksi cahaya.</p>
+     </article>
+     <article class="xl:col-span-2 game-card glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">💭 Reflection Challenge</h2>
+      <p class="text-emerald-50/78 mt-2">Jika manusia diciptakan melalui proses yang sempurna, bagaimana seharusnya manusia menghargai kehidupannya?</p><label for="reflectionText" class="block mt-5 text-sm font-bold text-cyan-100">Tulis refleksimu</label> <textarea id="reflectionText" rows="5" class="mt-2 w-full rounded-3xl bg-black/24 border border-white/18 p-5 text-emerald-50 placeholder:text-emerald-50/45 resize-none" placeholder="Contoh: Saya akan menjaga tubuh, menghargai hidup, dan menggunakan akal untuk kebaikan..."></textarea>
+      <div class="mt-4 flex flex-wrap items-center gap-3"><button id="saveReflectionBtn" class="premium-button rounded-2xl px-5 py-3">Kirim Refleksi</button>
+       <p id="reflectionFeedback" class="text-sm font-bold text-cyan-100">Refleksi akan menambah XP berpikir kritis.</p>
+      </div>
+     </article>
+    </section>
+    <section class="mt-8 grid lg:grid-cols-3 gap-7">
+     <article class="glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">Achievement Badge</h2>
+      <div class="mt-5 grid gap-3">
+       <div class="badge rounded-2xl border border-white/15 bg-white/8 p-4 font-bold">
+        🧠 Deep Thinker
+       </div>
+       <div class="badge rounded-2xl border border-white/15 bg-white/8 p-4 font-bold">
+        🔍 Tafsir Explorer
+       </div>
+       <div class="badge rounded-2xl border border-white/15 bg-white/8 p-4 font-bold">
+        📖 Qur’anic Analyst
+       </div>
+       <div class="badge rounded-2xl border border-white/15 bg-white/8 p-4 font-bold">
+        🏗️ Knowledge Constructor
+       </div>
+      </div>
+     </article>
+     <article class="glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">Smart Leaderboard</h2>
+      <div class="mt-5 space-y-3">
+       <div class="flex justify-between rounded-2xl bg-yellow-300/14 border border-yellow-200/25 p-4">
+        <span>🥇 Aisyah</span><b>980 XP</b>
+       </div>
+       <div class="flex justify-between rounded-2xl bg-white/8 border border-white/15 p-4">
+        <span>🥈 Hasan</span><b>910 XP</b>
+       </div>
+       <div class="flex justify-between rounded-2xl bg-white/8 border border-white/15 p-4">
+        <span>🥉 Fatimah</span><b>870 XP</b>
+       </div>
+       <div class="flex justify-between rounded-2xl bg-cyan-300/10 border border-cyan-200/20 p-4">
+        <span>⭐ Kamu</span><b id="yourXpRank">120 XP</b>
+       </div>
+      </div><button id="rankingBtn" class="ghost-button w-full rounded-2xl px-5 py-3 mt-5 font-bold">Lihat Ranking</button>
+     </article>
+     <article class="glass rounded-[2rem] p-6 md:p-8">
+      <h2 class="text-3xl font-black">Level Berpikir Kritis</h2>
+      <div class="mt-5 rounded-[1.5rem] bg-black/22 border border-cyan-200/24 p-5">
+       <p class="text-sm text-cyan-100">Status Saat Ini</p>
+       <p id="criticalLevel" class="text-3xl font-black gold-glow mt-2">Analyzer</p>
+       <p class="mt-3 text-emerald-50/78">Bangun pengetahuan, evaluasi informasi, dan terapkan nilai Qur’ani dalam konteks nyata.</p>
+      </div><button id="levelBottomBtn" class="premium-button w-full rounded-2xl px-5 py-4 mt-5">Naik Level</button>
+     </article>
+    </section>
+    <footer class="mt-8 mb-8 glass rounded-[2rem] p-6 text-center">
+     <p class="font-bold text-emerald-50/85">APPAKABAJI Learning App — Immersive Islamic Futuristic Learning Experience</p>
+    </footer>
+   </main>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#052e2b",
+      surface_color: "#f8fff8",
+      text_color: "#f8fff8",
+      primary_action_color: "#d4af37",
+      secondary_action_color: "#00f5d4",
+      font_family: "Outfit",
+      font_size: 16,
+      hero_title: "🎮 Challenge & Game",
+      hero_subtitle: "Uji Pemahamanmu melalui Tantangan Interaktif Berbasis Al-Qur’an dan Berpikir Kritis.",
+      quran_title: "QS Al-Mu’minūn 12–14",
+      translation_text: "Sungguh, Kami telah menciptakan manusia dari saripati tanah. Kemudian Kami menjadikannya setetes mani di tempat yang kokoh. Lalu Kami menciptakannya bertahap hingga menjadi makhluk yang sempurna. Mahasuci Allah, Pencipta yang paling baik.",
+      start_button: "Mulai Tantangan",
+      quiz_button: "Mainkan Quiz",
+      ranking_button: "Lihat Ranking"
+    };
+
+    let xp = 120;
+    let score = 0;
+    let progress = 34;
+    let timer = 30;
+    let timerInterval = null;
+    let draggedValue = null;
+
+    function addXp(amount) {
+      xp += amount;
+      progress = Math.min(100, progress + Math.round(amount / 4));
+      document.getElementById("xpText").textContent = xp;
+      document.getElementById("yourXpRank").textContent = xp + " XP";
+      document.getElementById("progressText").textContent = progress + "%";
+      document.getElementById("progressBar").style.width = progress + "%";
+
+      const level = xp >= 260 ? "Knowledge Constructor" : xp >= 200 ? "Qur’anic Analyst" : xp >= 160 ? "Tafsir Explorer" : "Critical Thinker";
+      document.getElementById("levelText").textContent = level;
+      document.getElementById("criticalLevel").textContent = xp >= 220 ? "Evaluator" : xp >= 170 ? "Connector" : "Analyzer";
+    }
+
+    function showPulseTrophy() {
+      const trophy = document.getElementById("trophy");
+      trophy.classList.remove("trophy-pop");
+      void trophy.offsetWidth;
+      trophy.classList.add("trophy-pop");
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timer = 30;
+      document.getElementById("timerText").textContent = timer;
+      timerInterval = setInterval(() => {
+        timer -= 1;
+        document.getElementById("timerText").textContent = timer;
+        if (timer <= 0) {
+          clearInterval(timerInterval);
+          document.getElementById("quizFeedback").textContent = "Waktu habis! Coba lagi untuk meningkatkan fokus.";
+        }
+      }, 1000);
+    }
+
+    function initInteractions() {
+      document.getElementById("startBtn").addEventListener("click", () => {
+        document.getElementById("startBtn").textContent = "Tantangan Dimulai ✨";
+        addXp(10);
+        startTimer();
+        showPulseTrophy();
+      });
+
+      document.getElementById("levelBtn").addEventListener("click", () => {
+        addXp(25);
+        showPulseTrophy();
+      });
+
+      document.getElementById("levelBottomBtn").addEventListener("click", () => {
+        addXp(25);
+        showPulseTrophy();
+      });
+
+      document.getElementById("quizHeroBtn").addEventListener("click", () => {
+        startTimer();
+        document.getElementById("quizFeedback").textContent = "Quiz aktif! Pilih jawaban terbaik.";
+      });
+
+      document.querySelectorAll(".timeline-node").forEach(node => {
+        node.addEventListener("click", () => {
+          document.querySelectorAll(".timeline-node").forEach(n => n.classList.remove("active"));
+          node.classList.add("active");
+          document.getElementById("timelineInfo").textContent = node.dataset.info;
+          addXp(2);
+        });
+      });
+
+      document.querySelectorAll(".answer-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".answer-btn").forEach(b => {
+            b.classList.remove("correct", "wrong");
+          });
+          if (btn.dataset.correct === "true") {
+            btn.classList.add("correct");
+            score += 20;
+            addXp(20);
+            document.getElementById("quizFeedback").textContent = "Benar! Jawabanmu menunjukkan analisis spiritual dan kritis.";
+          } else {
+            btn.classList.add("wrong");
+            document.getElementById("quizFeedback").textContent = "Belum tepat. Coba hubungkan ayat dengan hikmah penciptaan.";
+          }
+          document.getElementById("scoreText").textContent = score;
+        });
+      });
+
+      document.getElementById("nextQuizBtn").addEventListener("click", () => {
+        const questions = [
+          "Apa hikmah spiritual dari proses penciptaan manusia?",
+          "Bagaimana ayat ini mendorong manusia berpikir kritis tentang kehidupannya?",
+          "Mengapa keteraturan penciptaan dapat menjadi bukti kebesaran Allah?"
+        ];
+        const q = questions[Math.floor(Math.random() * questions.length)];
+        document.getElementById("quizQuestion").textContent = q;
+        document.querySelectorAll(".answer-btn").forEach(b => b.classList.remove("correct", "wrong"));
+        document.getElementById("quizFeedback").textContent = "Pertanyaan baru terbuka. Pilih jawaban paling bermakna.";
+        startTimer();
+      });
+
+      document.querySelectorAll(".draggable").forEach(item => {
+        item.addEventListener("dragstart", () => {
+          draggedValue = item.dataset.value;
+        });
+      });
+
+      const dropzone = document.getElementById("dropzone");
+      dropzone.addEventListener("dragover", (event) => {
+        event.preventDefault();
+        dropzone.classList.add("ready");
+      });
+      dropzone.addEventListener("dragleave", () => dropzone.classList.remove("ready"));
+      dropzone.addEventListener("drop", (event) => {
+        event.preventDefault();
+        dropzone.classList.remove("ready");
+        if (!draggedValue) return;
+        const placeholder = dropzone.querySelector("span");
+        if (placeholder) placeholder.remove();
+        const chip = document.createElement("span");
+        chip.className = "rounded-2xl bg-cyan-300/12 border border-cyan-200/30 px-4 py-2 font-bold";
+        chip.textContent = draggedValue;
+        chip.dataset.value = draggedValue;
+        dropzone.appendChild(chip);
+        draggedValue = null;
+      });
+
+      document.getElementById("checkOrderBtn").addEventListener("click", () => {
+        const correct = ["Tanah", "Nutfah", "‘Alaqah", "Mudhghah", "Tulang", "Daging", "Ruh"];
+        const current = Array.from(dropzone.querySelectorAll("[data-value]")).map(x => x.dataset.value);
+        if (current.length !== correct.length) {
+          document.getElementById("orderFeedback").textContent = "Lengkapi semua tahap terlebih dahulu.";
+          return;
+        }
+        const isCorrect = current.every((value, index) => value === correct[index]);
+        if (isCorrect) {
+          document.getElementById("orderFeedback").textContent = "Sempurna! Urutan penciptaan tersusun benar.";
+          addXp(35);
+          showPulseTrophy();
+        } else {
+          document.getElementById("orderFeedback").textContent = "Urutan belum tepat. Perhatikan kembali timeline ayat.";
+        }
+      });
+
+      document.getElementById("resetOrderBtn").addEventListener("click", () => {
+        dropzone.innerHTML = '<span class="text-emerald-50/70">Letakkan urutan di sini...</span>';
+        document.getElementById("orderFeedback").textContent = "Susun dari Tanah sampai Ruh.";
+      });
+
+      document.querySelectorAll(".clue").forEach(clue => {
+        clue.addEventListener("click", () => {
+          document.getElementById("clueBox").textContent = clue.dataset.text;
+          addXp(8);
+        });
+      });
+
+      document.querySelectorAll(".matchBtn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          btn.style.borderColor = "rgba(212,175,55,.85)";
+          btn.style.boxShadow = "0 0 26px rgba(212,175,55,.28)";
+          document.getElementById("matchFeedback").textContent = "Koneksi aktif: " + btn.dataset.pair;
+          addXp(8);
+        });
+      });
+
+      document.getElementById("saveReflectionBtn").addEventListener("click", () => {
+        const value = document.getElementById("reflectionText").value.trim();
+        if (value.length < 20) {
+          document.getElementById("reflectionFeedback").textContent = "Tambahkan refleksi lebih mendalam minimal 20 karakter.";
+          return;
+        }
+        document.getElementById("reflectionFeedback").textContent = "Refleksi tersimpan di arena belajar. XP reflektif bertambah!";
+        addXp(30);
+        showPulseTrophy();
+      });
+
+      document.getElementById("badgeBtn").addEventListener("click", () => {
+        document.querySelectorAll(".badge").forEach((badge, index) => {
+          setTimeout(() => badge.classList.add("unlocked"), index * 140);
+        });
+        addXp(20);
+        showPulseTrophy();
+      });
+
+      document.getElementById("rankingBtn").addEventListener("click", () => {
+        document.getElementById("rankingBtn").textContent = "Ranking Diperbarui ✨";
+        addXp(5);
+      });
+
+      document.getElementById("rankTopBtn").addEventListener("click", () => {
+        document.getElementById("rankTopBtn").textContent = "Ranking Terbuka";
+        document.getElementById("rankingBtn").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    function applyConfig(config) {
+      const cfg = Object.assign({}, defaultConfig, config || {});
+      const baseFont = cfg.font_family || defaultConfig.font_family;
+      const fontStack = `${baseFont}, Outfit, sans-serif`;
+      const baseSize = Number(cfg.font_size || defaultConfig.font_size);
+
+      document.body.style.fontFamily = fontStack;
+      document.getElementById("appShell").style.background = `
+        radial-gradient(circle at 18% 12%, ${cfg.secondary_action_color}42, transparent 30%),
+        radial-gradient(circle at 88% 18%, ${cfg.primary_action_color}42, transparent 28%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.28), transparent 34%),
+        linear-gradient(135deg, ${cfg.background_color} 0%, #064e3b 40%, #061a2f 100%)
+      `;
+      document.getElementById("appShell").style.color = cfg.text_color;
+
+      document.getElementById("heroTitle").textContent = cfg.hero_title;
+      document.getElementById("heroSubtitle").textContent = cfg.hero_subtitle;
+      document.getElementById("quranTitle").textContent = cfg.quran_title;
+      document.getElementById("translationText").textContent = cfg.translation_text;
+      document.getElementById("startBtn").textContent = cfg.start_button;
+      document.getElementById("quizHeroBtn").textContent = cfg.quiz_button;
+      document.getElementById("nextQuizBtn").textContent = cfg.quiz_button;
+      document.getElementById("rankingBtn").textContent = cfg.ranking_button;
+      document.getElementById("rankTopBtn").textContent = cfg.ranking_button;
+
+      document.querySelectorAll(".glass").forEach(el => {
+        el.style.borderColor = `${cfg.surface_color}33`;
+      });
+
+      document.querySelectorAll(".premium-button").forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${cfg.primary_action_color}, #10b981 52%, ${cfg.secondary_action_color})`;
+      });
+
+      document.querySelectorAll(".ghost-button").forEach(el => {
+        el.style.borderColor = `${cfg.secondary_action_color}66`;
+      });
+
+      document.querySelectorAll("h1").forEach(el => el.style.fontSize = `${baseSize * 3.8}px`);
+      document.querySelectorAll("h2").forEach(el => el.style.fontSize = `${baseSize * 1.8}px`);
+      document.querySelectorAll("h3").forEach(el => el.style.fontSize = `${baseSize * 1.2}px`);
+      document.querySelectorAll("p, button, span, textarea, label, div").forEach(el => {
+        if (!el.closest(".arabic")) el.style.fontFamily = fontStack;
+      });
+      document.querySelectorAll("p, button, textarea, label").forEach(el => {
+        el.style.fontSize = `${baseSize}px`;
+      });
+      document.querySelectorAll(".text-sm").forEach(el => {
+        el.style.fontSize = `${baseSize * 0.85}px`;
+      });
+      document.querySelectorAll(".arabic").forEach(el => {
+        el.style.fontSize = `${baseSize * 2.15}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          applyConfig(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => {
+                config.surface_color = value;
+                window.elementSdk.setConfig({ surface_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["hero_title", config.hero_title || defaultConfig.hero_title],
+          ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+          ["quran_title", config.quran_title || defaultConfig.quran_title],
+          ["translation_text", config.translation_text || defaultConfig.translation_text],
+          ["start_button", config.start_button || defaultConfig.start_button],
+          ["quiz_button", config.quiz_button || defaultConfig.quiz_button],
+          ["ranking_button", config.ranking_button || defaultConfig.ranking_button]
+        ])
+      });
+    } else {
+      applyConfig(defaultConfig);
+    }
+
+    initInteractions();
+    addXp(0);
+    if (window.lucide) {
+      lucide.createIcons();
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ff0ec7b74be7d87',t:'MTc3OTMzODY0NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

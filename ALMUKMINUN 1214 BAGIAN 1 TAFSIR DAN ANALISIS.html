@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="id" class="h-full w-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APPAKABAJI Learning App</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      overflow: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(72, 211, 255, 0.18), transparent 28%),
+        radial-gradient(circle at 78% 12%, rgba(212, 175, 55, 0.18), transparent 30%),
+        radial-gradient(circle at 70% 78%, rgba(16, 185, 129, 0.20), transparent 32%),
+        linear-gradient(135deg, #052e2b 0%, #064e3b 42%, #f8faf7 120%);
+      color: #f8faf7;
+    }
+
+    .islamic-pattern {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(30deg, rgba(212, 175, 55, 0.32) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.32) 87.5%, rgba(212, 175, 55, 0.32)),
+        linear-gradient(150deg, rgba(212, 175, 55, 0.32) 12%, transparent 12.5%, transparent 87%, rgba(212, 175, 55, 0.32) 87.5%, rgba(212, 175, 55, 0.32)),
+        linear-gradient(30deg, rgba(255,255,255,0.14) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.14) 87.5%, rgba(255,255,255,0.14)),
+        linear-gradient(150deg, rgba(255,255,255,0.14) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.14) 87.5%, rgba(255,255,255,0.14));
+      background-size: 72px 126px;
+      background-position: 0 0, 0 0, 36px 63px, 36px 63px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    .particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.72);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.8);
+      pointer-events: none;
+      animation: floatParticle 8s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) { left: 9%; top: 22%; animation-delay: 0s; }
+    .particle:nth-child(2) { left: 84%; top: 18%; animation-delay: 1.3s; background: rgba(93, 212, 255, 0.7); box-shadow: 0 0 18px rgba(93, 212, 255, 0.75); }
+    .particle:nth-child(3) { left: 74%; top: 68%; animation-delay: 2.1s; }
+    .particle:nth-child(4) { left: 19%; top: 76%; animation-delay: 3s; background: rgba(93, 212, 255, 0.65); box-shadow: 0 0 18px rgba(93, 212, 255, 0.7); }
+    .particle:nth-child(5) { left: 48%; top: 12%; animation-delay: 4s; }
+
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-34px) scale(1.35); opacity: 1; }
+    }
+
+    .glass-panel {
+      background: rgba(248, 250, 247, 0.11);
+      border: 1px solid rgba(248, 250, 247, 0.22);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.22);
+      backdrop-filter: blur(22px);
+    }
+
+    .premium-card {
+      background: linear-gradient(145deg, rgba(248,250,247,0.92), rgba(236,253,245,0.82));
+      color: #063b34;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 20px 55px rgba(5, 46, 43, 0.22);
+      transition: transform 300ms ease, box-shadow 300ms ease, border-color 300ms ease;
+    }
+
+    .premium-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 70px rgba(5, 46, 43, 0.32), 0 0 28px rgba(212, 175, 55, 0.22);
+      border-color: rgba(212, 175, 55, 0.78);
+    }
+
+    .arabic-text {
+      font-family: "Amiri", serif;
+      direction: rtl;
+      line-height: 2.45;
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.35), 0 0 28px rgba(93, 212, 255, 0.22);
+    }
+
+    .hero-title {
+      letter-spacing: -0.045em;
+      text-shadow: 0 18px 55px rgba(0,0,0,0.25);
+    }
+
+    .gold-text {
+      color: #d4af37;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(10px);
+      opacity: 0.75;
+      animation: pulseOrb 4.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseOrb {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    .reveal {
+      animation: revealIn 800ms ease both;
+    }
+
+    .delay-1 { animation-delay: 120ms; }
+    .delay-2 { animation-delay: 240ms; }
+    .delay-3 { animation-delay: 360ms; }
+    .delay-4 { animation-delay: 480ms; }
+
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-premium {
+      transition: transform 240ms ease, box-shadow 240ms ease, filter 240ms ease;
+    }
+
+    .btn-premium:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.05);
+      box-shadow: 0 20px 45px rgba(212, 175, 55, 0.28);
+    }
+
+    .btn-premium:focus-visible,
+    .premium-card:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid rgba(93, 212, 255, 0.9);
+      outline-offset: 4px;
+    }
+
+    .timeline-dot {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(5, 46, 43, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: #f8faf7;
+      padding: 14px 18px;
+      border-radius: 999px;
+      box-shadow: 0 18px 55px rgba(0,0,0,0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 280ms ease;
+      z-index: 50;
+      font-weight: 700;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .arabic-text {
+        line-height: 2.25;
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full">
+  <div id="appShell" class="app-shell h-full w-full">
+   <div class="islamic-pattern"></div>
+   <div aria-hidden="true"><span class="particle"></span> <span class="particle"></span> <span class="particle"></span> <span class="particle"></span> <span class="particle"></span>
+   </div>
+   <header class="relative z-10 px-5 sm:px-8 lg:px-12 pt-6">
+    <nav class="max-w-7xl mx-auto glass-panel rounded-full px-5 py-3 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between" aria-label="Navigasi utama">
+     <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-[#d4af37] flex items-center justify-center text-[#052e2b] shadow-lg shadow-yellow-900/20"><i data-lucide="sparkles" aria-hidden="true"></i>
+      </div>
+      <div>
+       <p class="text-sm font-extrabold tracking-wide">APPAKABAJI</p>
+       <p class="text-xs text-emerald-50/75">Learning App</p>
+      </div>
+     </div>
+     <div class="w-full sm:w-[420px]">
+      <div class="flex items-center justify-between mb-2">
+       <p id="levelText" class="text-xs sm:text-sm font-bold text-emerald-50">Level Berpikir Kritis: Deep Analyzer</p>
+       <p class="text-xs font-bold gold-text">78%</p>
+      </div>
+      <div class="h-2.5 rounded-full bg-white/18 overflow-hidden" aria-label="Progress berpikir kritis">
+       <div class="h-full w-[78%] rounded-full bg-gradient-to-r from-[#d4af37] via-[#f8faf7] to-[#5dd4ff] shadow-[0_0_18px_rgba(93,212,255,.65)]"></div>
+      </div>
+     </div>
+    </nav>
+   </header>
+   <main class="relative z-10 px-5 sm:px-8 lg:px-12 pb-10">
+    <section class="max-w-7xl mx-auto pt-10 lg:pt-14 grid lg:grid-cols-[1.05fr_.95fr] gap-8 lg:gap-12 items-center">
+     <div class="reveal">
+      <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/12 border border-white/20 text-sm font-bold text-emerald-50 mb-6"><i data-lucide="book-open-check" class="w-4 h-4" aria-hidden="true"></i> Modul Tafsir Interaktif</p>
+      <h1 id="mainTitle" class="hero-title text-5xl sm:text-6xl lg:text-7xl font-black leading-[0.95]">Tafsir dan Analisis</h1>
+      <p id="subtitle" class="mt-5 text-lg sm:text-xl text-emerald-50/86 max-w-2xl leading-relaxed font-medium">Eksplorasi Makna Mendalam QS. Al-Mu’minūn [23]: 12–14</p>
+      <div class="mt-8 grid sm:grid-cols-3 gap-3 max-w-2xl">
+       <div class="glass-panel rounded-3xl p-4">
+        <p class="text-3xl font-black gold-text">Pertama</p>
+        <p class="text-sm text-emerald-50/75">Tafsir Al-Muyassar</p>
+       </div>
+       <div class="glass-panel rounded-3xl p-4">
+        <p class="text-3xl font-black gold-text">Kedua</p>
+        <p class="text-sm text-emerald-50/75">Tafsir Al-Mukhtashar</p>
+       </div>
+       <div class="glass-panel rounded-3xl p-4">
+        <p class="text-3xl font-black gold-text">Terakhir</p>
+        <p class="text-sm text-emerald-50/75">Tafsir Al-Wajiz</p>
+       </div>
+      </div>
+     </div>
+     <div class="relative reveal delay-1">
+      <div class="absolute -top-8 -right-4 w-36 h-36 bg-[#5dd4ff]/30 glow-orb"></div>
+      <div class="absolute bottom-8 -left-4 w-28 h-28 bg-[#d4af37]/35 glow-orb"></div>
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-8 relative overflow-hidden">
+       <div class="absolute inset-0 bg-gradient-to-br from-white/12 via-transparent to-[#5dd4ff]/10"></div>
+       <div class="relative aspect-[4/3] rounded-[1.5rem] bg-gradient-to-br from-[#052e2b] via-[#0f766e] to-[#f8faf7] overflow-hidden border border-white/20">
+        <svg viewbox="0 0 640 480" class="w-full h-full" role="img" aria-label="Ilustrasi proses penciptaan manusia bertahap dengan cahaya spiritual"><defs>
+          <radialgradient id="creationGlow" cx="50%" cy="42%" r="45%">
+           <stop offset="0%" stop-color="#f8faf7" stop-opacity="0.95" />
+           <stop offset="34%" stop-color="#d4af37" stop-opacity="0.65" />
+           <stop offset="70%" stop-color="#5dd4ff" stop-opacity="0.22" />
+           <stop offset="100%" stop-color="#064e3b" stop-opacity="0" />
+          </radialgradient>
+          <lineargradient id="humanGrad" x1="0" x2="1">
+           <stop offset="0%" stop-color="#052e2b" />
+           <stop offset="100%" stop-color="#0f766e" />
+          </lineargradient>
+         </defs> <rect width="640" height="480" fill="url(#creationGlow)" /> <circle cx="320" cy="210" r="130" fill="none" stroke="#d4af37" stroke-opacity=".38" stroke-width="2" /> <circle cx="320" cy="210" r="92" fill="none" stroke="#5dd4ff" stroke-opacity=".34" stroke-width="2" /> <path d="M123 106 C190 58, 264 60, 324 104 C384 148, 451 142, 520 91" fill="none" stroke="#f8faf7" stroke-opacity=".38" stroke-width="3" /> <path d="M130 350 C214 290, 275 304, 340 338 C410 374, 478 340, 538 292" fill="none" stroke="#d4af37" stroke-opacity=".42" stroke-width="3" /> <g opacity=".92">
+          <circle cx="178" cy="235" r="28" fill="#d4af37" opacity=".75" />
+          <circle cx="178" cy="235" r="12" fill="#f8faf7" opacity=".88" />
+          <text x="178" y="292" text-anchor="middle" fill="#f8faf7" font-size="16" font-weight="700">
+           Nutfah
+          </text>
+         </g> <g opacity=".92">
+          <ellipse cx="284" cy="232" rx="42" ry="28" fill="#5dd4ff" opacity=".62" />
+          <path d="M260 232 C275 206, 305 206, 318 232 C302 258, 275 258, 260 232Z" fill="#f8faf7" opacity=".62" />
+          <text x="284" y="292" text-anchor="middle" fill="#f8faf7" font-size="16" font-weight="700">
+           ‘Alaqah
+          </text>
+         </g> <g opacity=".94">
+          <path d="M394 202 C440 204, 458 236, 432 268 C406 300, 350 282, 350 236 C350 214, 368 202, 394 202Z" fill="#d4af37" opacity=".72" />
+          <path d="M386 224 C408 210, 434 222, 432 244 C430 268, 396 274, 374 255" fill="none" stroke="#f8faf7" stroke-width="8" stroke-linecap="round" opacity=".58" />
+          <text x="401" y="320" text-anchor="middle" fill="#f8faf7" font-size="16" font-weight="700">
+           Mudghah
+          </text>
+         </g> <g>
+          <circle cx="510" cy="190" r="38" fill="#f8faf7" opacity=".82" />
+          <path d="M510 230 C472 262, 464 326, 494 374 C516 408, 572 396, 584 352 C594 316, 572 272, 542 248 C528 237, 520 232, 510 230Z" fill="url(#humanGrad)" opacity=".9" />
+          <path d="M492 276 C520 258, 552 270, 562 300" fill="none" stroke="#d4af37" stroke-width="5" stroke-linecap="round" />
+          <text x="526" y="430" text-anchor="middle" fill="#052e2b" font-size="16" font-weight="800">
+           Insān
+          </text>
+         </g> <g stroke="#f8faf7" stroke-opacity=".38" stroke-width="2">
+          <path d="M212 235 L240 235" />
+          <path d="M326 235 L350 235" />
+          <path d="M446 235 L472 216" />
+         </g> <g fill="#f8faf7" opacity=".7">
+          <circle cx="114" cy="146" r="3" />
+          <circle cx="538" cy="122" r="4" />
+          <circle cx="470" cy="78" r="2.5" />
+          <circle cx="92" cy="318" r="3" />
+          <circle cx="565" cy="316" r="3" />
+         </g>
+        </svg>
+       </div>
+      </div>
+     </div>
+    </section>
+    <section class="max-w-7xl mx-auto mt-10 lg:mt-14 reveal delay-2" aria-labelledby="ayat-heading">
+     <div class="glass-panel rounded-[2rem] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-2xl bg-[#d4af37] text-[#052e2b] flex items-center justify-center"><i data-lucide="scroll-text" aria-hidden="true"></i>
+       </div>
+       <div>
+        <h2 id="ayat-heading" class="text-2xl sm:text-3xl font-extrabold">Tafsir Al-Muyassar</h2>
+        <p class="text-sm text-emerald-50/70">Baca, pahami, lalu analisis dengan hati dan akal.</p>
+       </div>
+      </div>
+      <div class="rounded-[1.5rem] bg-white/10 border border-white/20 p-5 sm:p-8 shadow-[0_0_40px_rgba(212,175,55,.16)]">
+       <p <strong>13.</strong>Dan kemudian Kami menciptakan anak keturunannya secara turun-temurun dari setetes air nuthfah, yaitu air mani lelaki yang keluar dari tulang sulbi mereka, lalu menetap dalam Rahim-rahim kaum wanita.</p>
+       <p <strong>14.</strong>Kemudian Kami menciptakan nuthfah itu menjadi alaqah, yaitu gumpalan darah merah. Lalu selepas empat puluh hari, Kami ciptakan alaqah itu menjadi mudhghah, yaitu gumpalan daging sebesar satu suapan yang dikunyah. Kemudian Kami menciptakan gumpalan daging yang lunak itu menjadi tulang-tulang, lalu Kami membungkus tulang-tulang itu dengan daging, dan setelah itu Kami ciptakan dia menjadi makhluk (dalam bentuk) yang berbeda dengan meniupkan ruh padanya. Mahaberkah Allah yang memperindah ciptaan untuk segala sesuatu.</p>
+      </div>
+     </div>
+    </section>
+    <section class="max-w-7xl mx-auto mt-10 lg:mt-14 reveal delay-2" aria-labelledby="ayat-heading">
+     <div class="glass-panel rounded-[2rem] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-2xl bg-[#d4af37] text-[#052e2b] flex items-center justify-center"><i data-lucide="scroll-text" aria-hidden="true"></i>
+       </div>
+       <div>
+        <h2 id="ayat-heading" class="text-2xl sm:text-3xl font-extrabold">Tafsir Al-Mukhtashar</h2>
+        <p class="text-sm text-emerald-50/70">Baca, pahami, lalu analisis dengan hati dan akal.</p>
+       </div>
+      </div>
+      <div class="rounded-[1.5rem] bg-white/10 border border-white/20 p-5 sm:p-8 shadow-[0_0_40px_rgba(212,175,55,.16)]">
+       <p <strong>13.</strong>Lalu Kami menciptakan anak keturunannya berkembang biak dari air mani yang tersimpan kokoh dalam rahim hingga waktu kelahirannya.</p>
+       <p <strong>14.</strong>Maka air mani yang tersimpan kokoh dalam rahim tersebut Kami jadikan segumpal darah yang melekat berwarna merah, lalu gumpalan darah merah tersebut Kami jadikan laksana segumpal daging yang telah dikunyah, lalu gumpalan daging tersebut Kami jadikan tulang-belulang mengeras, lalu tulang-belulang tersebut Kami bungkus dengan daging, lalu Kami menjadikannya sebagai makhluk berbeda dengan meniupkan kepadanya ruh, dan mengeluarkannya ke kehidupan dunia. Sungguh Maha Suci Allah, Pencipta yang paling baik.</p>
+      </div>
+     </div>
+    </section>
+    <section class="max-w-7xl mx-auto mt-10 lg:mt-14 reveal delay-2" aria-labelledby="ayat-heading">
+     <div class="glass-panel rounded-[2rem] p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-1 bg-gradient-to-r from-transparent via-[#d4af37] to-transparent"></div>
+      <div class="flex items-center gap-3 mb-6">
+       <div class="w-12 h-12 rounded-2xl bg-[#d4af37] text-[#052e2b] flex items-center justify-center"><i data-lucide="scroll-text" aria-hidden="true"></i>
+       </div>
+       <div>
+        <h2 id="ayat-heading" class="text-2xl sm:text-3xl font-extrabold">Tafsir Al-Wajiz</h2>
+        <p class="text-sm text-emerald-50/70">Baca, pahami, lalu analisis dengan hati dan akal.</p>
+       </div>
+      </div>
+      <div class="rounded-[1.5rem] bg-white/10 border border-white/20 p-5 sm:p-8 shadow-[0_0_40px_rgba(212,175,55,.16)]">
+       <p <strong>13.</strong>Kemudian Kami jadikan saripati itu air mani yang disimpan dalam tempat yang kokoh yaitu rahim dalam perut perempuan.</p>
+       <p <strong>14.</strong>Kemudian air mani itu Kami jadikan segumpal darah, lalu segumpal darah itu Kami jadikan segumpal daging, dan segumpal daging itu Kami jadikan tulang belulang, lalu tulang belulang itu Kami bungkus dengan daging. Kemudian Kami jadikan dia janin yang berbentuk sempurna yaitu berupa makhluk dengan bentuk lain. Kemudian Kami tiuapkan ruh ke dalamnya sehingga lahir dalam keadaan hidup. Maka Agung dan Maha Suci Allah dalam kekuasaan dan hikmah-Nya. Pencipta dan Penguasa Yang paling baik. Alkhalq adalah berubungan dengan pengadaan dan pentakdiran, yang dimaksud di sini adalah makna kedua.</p>
+      </div>
+     </div>
+    </section>
+    <section class="max-w-7xl mx-auto mt-10 grid md:grid-cols-2 xl:grid-cols-4 gap-5 reveal delay-3" aria-label="Kartu eksplorasi berpikir kritis">
+     <article tabindex="0" class="premium-card rounded-[1.75rem] p-6">
+      <div class="w-14 h-14 rounded-2xl bg-[#064e3b] text-[#d4af37] flex items-center justify-center mb-5 shadow-lg"><i data-lucide="book-open" aria-hidden="true"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-3">Makna Ayat</h2>
+      <p class="text-sm leading-relaxed text-emerald-950/75">Ayat ini mengajak kita memahami tahapan penciptaan manusia dari asal yang sederhana menuju bentuk yang sempurna atas kuasa Allah.</p>
+     </article>
+     <article tabindex="0" class="premium-card rounded-[1.75rem] p-6">
+      <div class="w-14 h-14 rounded-2xl bg-[#064e3b] text-[#d4af37] flex items-center justify-center mb-5 shadow-lg"><i data-lucide="brain-circuit" aria-hidden="true"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-3">Analisis Kritis</h2>
+      <ul class="text-sm leading-relaxed text-emerald-950/75 space-y-3">
+       <li>• Mengapa Allah menjelaskan proses penciptaan manusia secara bertahap?</li>
+       <li>• Apa hubungan ayat ini dengan ilmu embriologi modern?</li>
+      </ul>
+     </article>
+     <article tabindex="0" class="premium-card rounded-[1.75rem] p-6">
+      <div class="w-14 h-14 rounded-2xl bg-[#064e3b] text-[#d4af37] flex items-center justify-center mb-5 shadow-lg"><i data-lucide="heart" aria-hidden="true"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-3">Refleksi Spiritual</h2><label for="reflectionBox" class="block text-sm font-bold text-emerald-950/80 mb-2">Tulis hikmahmu:</label> <textarea id="reflectionBox" rows="4" class="w-full rounded-2xl border border-emerald-800/20 bg-white/80 p-3 text-sm text-emerald-950 resize-none" placeholder="Saya bersyukur karena..."></textarea>
+     </article>
+     <article tabindex="0" class="premium-card rounded-[1.75rem] p-6">
+      <div class="w-14 h-14 rounded-2xl bg-[#064e3b] text-[#d4af37] flex items-center justify-center mb-5 shadow-lg"><i data-lucide="dna" aria-hidden="true"></i>
+      </div>
+      <h2 class="text-xl font-extrabold mb-3">Koneksi Sains</h2>
+      <p class="text-sm leading-relaxed text-emerald-950/75">Pembelajaran mengaitkan tafsir, biologi, dan sains modern agar siswa melihat harmoni antara wahyu, observasi, dan rasa takjub.</p>
+     </article>
+    </section>
+    <section class="max-w-7xl mx-auto mt-10 pb-6 reveal delay-4" aria-label="Tombol aksi pembelajaran">
+     <div class="glass-panel rounded-[2rem] p-5 sm:p-6 flex flex-col lg:flex-row gap-4 items-stretch lg:items-center justify-between">
+      <div>
+       <h2 class="text-2xl font-extrabold">Siap masuk mode Deep Analyzer?</h2>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3"><button id="buttonTafsir" type="button" class="btn-premium px-5 py-3 rounded-2xl bg-[#d4af37] text-[#052e2b] font-extrabold flex items-center justify-center gap-2"> <i data-lucide="play-circle" class="w-5 h-5" aria-hidden="true"></i>  </button> <button id="buttonQuestions" type="button" class="btn-premium px-5 py-3 rounded-2xl bg-white text-[#064e3b] font-extrabold flex items-center justify-center gap-2"> <i data-lucide="messages-square" class="w-5 h-5" aria-hidden="true"></i> </button> <button id="buttonReflection" type="button" class="btn-premium px-5 py-3 rounded-2xl bg-[#5dd4ff] text-[#052e2b] font-extrabold flex items-center justify-center gap-2"> <i data-lucide="pen-line" class="w-5 h-5" aria-hidden="true"></i> </button>
+      </div>
+     </div>
+    </section>
+   </main>
+   <div id="toast" class="toast" role="status" aria-live="polite">
+    Mode belajar aktif
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#052e2b",
+      surface_color: "#f8faf7",
+      text_color: "#f8faf7",
+      primary_action_color: "#d4af37",
+      secondary_action_color: "#5dd4ff",
+      font_family: "Plus Jakarta Sans",
+      font_size: 16,
+      main_title: "Tafsir dan Analisis",
+      subtitle: "Eksplorasi Makna Mendalam QS. Al-Mu’minūn [23]: 12–14",
+      level_text: "Level Berpikir Kritis: Deep Analyzer",
+      arabic_verse: "وَلَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ مِن سُلَـٰلَةٍۢ مِّن طِينٍۢ ۝ ثُمَّ جَعَلْنَـٰهُ نُطْفَةًۭ فِى قَرَارٍۢ مَّكِينٍۢ ۝ ثُمَّ خَلَقْنَا ٱلنُّطْفَةَ عَلَقَةًۭ فَخَلَقْنَا ٱلْعَلَقَةَ مُضْغَةًۭ فَخَلَقْنَا ٱلْمُضْغَةَ عِظَـٰمًۭا فَكَسَوْنَا ٱلْعِظَـٰمَ لَحْمًۭا ثُمَّ أَنشَأْنَـٰهُ خَلْقًا ءَاخَرَ ۚ فَتَبَارَكَ ٱللَّهُ أَحْسَنُ ٱلْخَـٰلِقِينَ",
+      translation_text: "Dan sungguh, Kami telah menciptakan manusia dari saripati tanah. Kemudian Kami menjadikannya air mani yang disimpan dalam tempat yang kokoh. Kemudian air mani itu Kami jadikan sesuatu yang melekat, lalu sesuatu yang melekat itu Kami jadikan segumpal daging, lalu segumpal daging itu Kami jadikan tulang-belulang, lalu tulang-belulang itu Kami bungkus dengan daging. Kemudian Kami menjadikannya makhluk yang berbentuk lain. Mahasuci Allah, Pencipta yang paling baik.",
+      button_tafsir: "Mulai Tafsir",
+      button_questions: "Jawab Pertanyaan Kritis",
+      button_reflection: "Tulis Refleksi Saya"
+    };
+
+    function getConfigValue(config, key) {
+      return config[key] || defaultConfig[key];
+    }
+
+    async function onConfigChange(config) {
+      const backgroundColor = getConfigValue(config, "background_color");
+      const surfaceColor = getConfigValue(config, "surface_color");
+      const textColor = getConfigValue(config, "text_color");
+      const primaryActionColor = getConfigValue(config, "primary_action_color");
+      const secondaryActionColor = getConfigValue(config, "secondary_action_color");
+      const fontFamily = getConfigValue(config, "font_family");
+      const fontSize = Number(config.font_size || defaultConfig.font_size);
+      const fontStack = `${fontFamily}, "Plus Jakarta Sans", sans-serif`;
+
+      document.body.style.fontFamily = fontStack;
+      document.getElementById("appShell").style.color = textColor;
+      document.getElementById("appShell").style.background = `
+        radial-gradient(circle at 18% 18%, ${secondaryActionColor}33, transparent 28%),
+        radial-gradient(circle at 78% 12%, ${primaryActionColor}33, transparent 30%),
+        radial-gradient(circle at 70% 78%, rgba(16, 185, 129, 0.20), transparent 32%),
+        linear-gradient(135deg, ${backgroundColor} 0%, #064e3b 42%, ${surfaceColor} 120%)
+      `;
+
+      document.getElementById("mainTitle").textContent = getConfigValue(config, "main_title");
+      document.getElementById("subtitle").textContent = getConfigValue(config, "subtitle");
+      document.getElementById("levelText").textContent = getConfigValue(config, "level_text");
+      document.getElementById("arabicVerse").textContent = getConfigValue(config, "arabic_verse");
+      document.getElementById("translationText").textContent = getConfigValue(config, "translation_text");
+
+      document.getElementById("buttonTafsir").lastChild.textContent = " " + getConfigValue(config, "button_tafsir");
+      document.getElementById("buttonQuestions").lastChild.textContent = " " + getConfigValue(config, "button_questions");
+      document.getElementById("buttonReflection").lastChild.textContent = " " + getConfigValue(config, "button_reflection");
+
+      document.getElementById("mainTitle").style.fontFamily = fontStack;
+      document.getElementById("subtitle").style.fontFamily = fontStack;
+      document.getElementById("translationText").style.fontFamily = fontStack;
+
+      document.getElementById("mainTitle").style.fontSize = `${fontSize * 3.8}px`;
+      document.getElementById("subtitle").style.fontSize = `${fontSize * 1.18}px`;
+      document.getElementById("levelText").style.fontSize = `${fontSize * 0.82}px`;
+      document.getElementById("arabicVerse").style.fontSize = `${fontSize * 2.45}px`;
+      document.getElementById("translationText").style.fontSize = `${fontSize * 1.05}px`;
+
+      document.getElementById("buttonTafsir").style.backgroundColor = primaryActionColor;
+      document.getElementById("buttonTafsir").style.color = backgroundColor;
+      document.getElementById("buttonQuestions").style.backgroundColor = surfaceColor;
+      document.getElementById("buttonQuestions").style.color = "#064e3b";
+      document.getElementById("buttonReflection").style.backgroundColor = secondaryActionColor;
+      document.getElementById("buttonReflection").style.color = backgroundColor;
+
+      document.querySelectorAll(".premium-card").forEach((card) => {
+        card.style.background = `linear-gradient(145deg, ${surfaceColor}ee, #ecfdf5dd)`;
+      });
+
+      document.querySelectorAll(".gold-text").forEach((el) => {
+        el.style.color = primaryActionColor;
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.getElementById("buttonTafsir").addEventListener("click", () => {
+      document.getElementById("ayat-heading").scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast("Mode tafsir dimulai — baca ayat dengan tenang.");
+    });
+
+    document.getElementById("buttonQuestions").addEventListener("click", () => {
+      const cards = document.querySelectorAll(".premium-card");
+      cards[1].scrollIntoView({ behavior: "smooth", block: "center" });
+      cards[1].style.transform = "translateY(-8px) scale(1.02)";
+      window.setTimeout(() => cards[1].style.transform = "", 900);
+      showToast("Pertanyaan kritis siap dieksplorasi.");
+    });
+
+    document.getElementById("buttonReflection").addEventListener("click", () => {
+      document.getElementById("reflectionBox").focus();
+      showToast("Silakan tulis refleksi syukurmu.");
+    });
+
+    document.getElementById("reflectionBox").addEventListener("input", (event) => {
+      if (event.target.value.trim().length > 24) {
+        showToast("Refleksi tersimpan sementara di halaman ini.");
+      }
+    }, { once: true });
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["level_text", config.level_text || defaultConfig.level_text],
+          ["arabic_verse", config.arabic_verse || defaultConfig.arabic_verse],
+          ["translation_text", config.translation_text || defaultConfig.translation_text],
+          ["button_tafsir", config.button_tafsir || defaultConfig.button_tafsir],
+          ["button_questions", config.button_questions || defaultConfig.button_questions],
+          ["button_reflection", config.button_reflection || defaultConfig.button_reflection]
+        ])
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ff0277e85401f0b',t:'MTc3OTMzMDU3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
